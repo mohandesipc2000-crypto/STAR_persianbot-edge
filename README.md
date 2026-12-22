@@ -39,15 +39,13 @@
 
 ## 📸 نمای پروژه
 
-<p align="center">
-  <img src="static/screenshot.png" alt="PersianBot Edge UI" width="800">
-</p>
+
 
 > 💡 **لینک دموی زنده:** [https://persianbot.persianbot.workers.dev](https://persianbot.persianbot.workers.dev)
 
-> [!TIP]
 
----
+
+
 
 ## ✨ ویژگی‌ها
 
