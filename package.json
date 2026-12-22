@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "workerd": true
+  }
+}

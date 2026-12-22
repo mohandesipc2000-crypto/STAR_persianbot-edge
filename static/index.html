@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PersianBot | چت‌بات هوشمند</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Vazirmatn', Tahoma, sans-serif; }
+
+        body {
+            background: #0a0a0a;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(249, 115, 22, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(249, 115, 22, 0.08) 0%, transparent 40%);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(249, 115, 22, 0.3);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(249, 115, 22, 0.5); }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .msg-animate { animation: fadeSlideIn 0.35s ease-out; }
+
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-6px); opacity: 1; }
+        }
+        .typing-dot {
+            width: 7px; height: 7px;
+            background: #f97316;
+            border-radius: 50%;
+            display: inline-block;
+            animation: typingBounce 1.4s infinite;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        .glow-orange {
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.15), 0 0 40px rgba(249, 115, 22, 0.05);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(249, 115, 22, 0); }
+        }
+        .avatar-pulse { animation: pulseGlow 2s infinite; }
+
+        .copy-btn {
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .msg-wrapper:hover .copy-btn { opacity: 1; }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: #f97316;
+            margin-right: 2px;
+            vertical-align: text-bottom;
+            animation: blink 1s steps(1) infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body class="h-screen flex items-center justify-center p-3 md:p-6 text-gray-100 overflow-hidden">
+
+    <div class="w-full max-w-3xl h-full max-h-[900px] flex flex-col bg-[#141414]/90 backdrop-blur-xl rounded-3xl border border-orange-500/20 glow-orange overflow-hidden">
+
+        <header class="flex items-center gap-3 px-5 py-4 bg-gradient-to-l from-orange-600/20 via-orange-500/10 to-transparent border-b border-orange-500/20">
+            <div class="relative">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center text-2xl avatar-pulse">
+                    🤖
+                </div>
+                <span class="absolute -bottom-0.5 -left-0.5 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-[#141414]"></span>
+            </div>
+            <div class="flex-1">
+                <h1 class="font-bold text-lg tracking-tight">
+                    Persian<span class="text-orange-500">Bot</span>
+                </h1>
+                <p class="text-xs text-gray-400">دستیار هوشمند فارسی • آنلاین</p>
+            </div>
+            <button id="clear-btn" title="پاک کردن چت"
+                class="w-9 h-9 rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/40 transition-all flex items-center justify-center text-gray-400 hover:text-red-400">
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+            </button>
+        </header>
+
+        <div id="chat-box" class="flex-1 overflow-y-auto px-4 py-5 space-y-4">
+
+            <div id="welcome" class="flex flex-col items-center justify-center h-full text-center px-4">
+                <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-orange-500/20 to-orange-700/10 border border-orange-500/30 flex items-center justify-center text-4xl mb-5">
+                    🤖
+                </div>
+                <h2 class="text-xl font-bold mb-2">سلام! من PersianBot هستم</h2>
+                <p class="text-sm text-gray-400 mb-6 max-w-md">
+                    یه چت‌بات فارسی‌زبان با حافظه. هر سوالی داری بپرس!
+                </p>
+                <div class="flex flex-wrap gap-2 justify-center max-w-md">
+                    <button class="suggestion px-4 py-2 rounded-xl bg-white/5 hover:bg-orange-500/15 border border-white/10 hover:border-orange-500/40 text-sm text-gray-300 transition-all">
+                        💡 یه جمله انگیزشی بگو
+                    </button>
+                    <button class="suggestion px-4 py-2 rounded-xl bg-white/5 hover:bg-orange-500/15 border border-white/10 hover:border-orange-500/40 text-sm text-gray-300 transition-all">
+                        🐍 پایتون رو خلاصه توضیح بده
+                    </button>
+                    <button class="suggestion px-4 py-2 rounded-xl bg-white/5 hover:bg-orange-500/15 border border-white/10 hover:border-orange-500/40 text-sm text-gray-300 transition-all">
+                        🎯 چطور یه پروژه AI شروع کنم؟
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 border-t border-orange-500/15 bg-[#101010]/80">
+            <form id="chat-form" class="flex gap-2 items-end">
+                <div class="flex-1 relative">
+                    <input
+                        id="message-input"
+                        type="text"
+                        placeholder="پیامت رو بنویس..."
+                        class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3.5 pr-4 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-orange-500/60 focus:bg-white/[0.07] transition-all"
+                        autocomplete="off"
+                    />
+                </div>
+                <button
+                    type="submit"
+                    id="send-btn"
+                    class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-white flex items-center justify-center transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0 shadow-lg shadow-orange-600/20"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </form>
+            <p class="text-[10px] text-gray-600 text-center mt-2.5">
+                PersianBot ممکن است اشتباه کند. لطفاً اطلاعات مهم را بررسی کنید.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chat-box');
+        const welcome = document.getElementById('welcome');
+        const form = document.getElementById('chat-form');
+        const input = document.getElementById('message-input');
+        const sendBtn = document.getElementById('send-btn');
+        const clearBtn = document.getElementById('clear-btn');
+
+        // --- تنظیمات سرعت تایپ‌رایتر ---
+        const TYPE_SPEED_MS = 18;     // فاصله بین هر تیک (میلی‌ثانیه)
+        const CHARS_PER_TICK = 2;     // تعداد کاراکتر در هر تیک
+
+        let typingTimer = null;
+        let typeQueue = [];
+        let typeTargetEl = null;
+        let isStreamDone = false;
+        let onTypingComplete = null;
+
+        function nowTime() {
+            return new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function scrollBottom() {
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function hideWelcome() {
+            if (welcome && welcome.parentNode) welcome.remove();
+        }
+
+        function addMessage(text, sender, isError = false) {
+            hideWelcome();
+            const isUser = sender === 'user';
+
+            const wrapper = document.createElement('div');
+            wrapper.className = `msg-wrapper msg-animate flex gap-2.5 ${isUser ? 'flex-row-reverse' : ''}`;
+
+            const avatar = document.createElement('div');
+            avatar.className = isUser
+                ? 'w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-sm shrink-0'
+                : 'w-8 h-8 rounded-xl bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center text-sm shrink-0';
+            avatar.textContent = isUser ? '👤' : '🤖';
+
+            const bubbleWrap = document.createElement('div');
+            bubbleWrap.className = `flex flex-col ${isUser ? 'items-start' : 'items-end'} max-w-[80%]`;
+
+            const bubble = document.createElement('div');
+            bubble.className = isUser
+                ? 'bg-gradient-to-br from-orange-500 to-orange-600 text-white rounded-2xl rounded-tl-md px-4 py-2.5 text-sm leading-relaxed shadow-lg shadow-orange-600/20'
+                : isError
+                    ? 'bg-red-500/10 border border-red-500/30 text-red-300 rounded-2xl rounded-tr-md px-4 py-2.5 text-sm leading-relaxed'
+                    : 'bg-white/[0.06] border border-white/10 text-gray-100 rounded-2xl rounded-tr-md px-4 py-2.5 text-sm leading-relaxed';
+            bubble.textContent = text;
+
+            const meta = document.createElement('span');
+            meta.className = 'text-[10px] text-gray-500 mt-1 px-1';
+            meta.textContent = nowTime();
+
+            bubbleWrap.appendChild(bubble);
+            bubbleWrap.appendChild(meta);
+
+            if (!isUser && !isError) {
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'copy-btn mt-1 px-2 py-1 rounded-lg bg-white/5 hover:bg-orange-500/20 text-[10px] text-gray-400 hover:text-orange-400 transition-all';
+                copyBtn.textContent = '📋 کپی';
+                copyBtn.onclick = () => {
+                    navigator.clipboard.writeText(text);
+                    copyBtn.textContent = '✅ کپی شد';
+                    setTimeout(() => copyBtn.textContent = '📋 کپی', 1500);
+                };
+                bubbleWrap.appendChild(copyBtn);
+            }
+
+            wrapper.appendChild(avatar);
+            wrapper.appendChild(bubbleWrap);
+            chatBox.appendChild(wrapper);
+            scrollBottom();
+        }
+
+        function addStreamingBubble() {
+            hideWelcome();
+            const wrapper = document.createElement('div');
+            wrapper.className = 'msg-wrapper msg-animate flex gap-2.5';
+
+            wrapper.innerHTML = `
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center text-sm shrink-0">🤖</div>
+                <div class="flex flex-col items-end max-w-[80%]">
+                    <div class="bubble-box bg-white/[0.06] border border-white/10 text-gray-100 rounded-2xl rounded-tr-md px-4 py-2.5 text-sm leading-relaxed">
+                        <span class="bubble-text"></span><span class="typing-cursor"></span>
+                    </div>
+                </div>`;
+            chatBox.appendChild(wrapper);
+            scrollBottom();
+            return wrapper;
+        }
+
+        function finishStreamingBubble(wrapper, finalText = null, isError = false) {
+            const bubbleWrap = wrapper.querySelector('div.flex.flex-col');
+            const bubble = wrapper.querySelector('.bubble-box');
+            const textEl = wrapper.querySelector('.bubble-text');
+            const cursor = wrapper.querySelector('.typing-cursor');
+
+            if (cursor) cursor.remove();
+            if (finalText !== null && finalText !== undefined) {
+                textEl.textContent = finalText;
+            }
+
+            if (isError) {
+                bubble.className = 'bubble-box bg-red-500/10 border border-red-500/30 text-red-300 rounded-2xl rounded-tr-md px-4 py-2.5 text-sm leading-relaxed';
+                scrollBottom();
+                return;
+            }
+
+            const meta = document.createElement('span');
+            meta.className = 'text-[10px] text-gray-500 mt-1 px-1';
+            meta.textContent = nowTime();
+            bubbleWrap.appendChild(meta);
+
+            const copyBtn = document.createElement('button');
+            copyBtn.className = 'copy-btn mt-1 px-2 py-1 rounded-lg bg-white/5 hover:bg-orange-500/20 text-[10px] text-gray-400 hover:text-orange-400 transition-all';
+            copyBtn.textContent = '📋 کپی';
+            copyBtn.onclick = () => {
+                navigator.clipboard.writeText(textEl.textContent || '');
+                copyBtn.textContent = '✅ کپی شد';
+                setTimeout(() => copyBtn.textContent = '📋 کپی', 1500);
+            };
+            bubbleWrap.appendChild(copyBtn);
+            scrollBottom();
+        }
+
+        // --- منطق تایپ‌رایتر ---
+        function resetTypewriter(targetEl, onDone) {
+            if (typingTimer) {
+                clearInterval(typingTimer);
+                typingTimer = null;
+            }
+            typeQueue = [];
+            typeTargetEl = targetEl;
+            isStreamDone = false;
+            onTypingComplete = onDone;
+            if (typeTargetEl) typeTargetEl.textContent = '';
+        }
+
+        function enqueueText(chunk) {
+            if (!chunk) return;
+            for (const ch of chunk) {
+                typeQueue.push(ch);
+            }
+            if (!typingTimer) startTyping();
+        }
+
+        function startTyping() {
+            if (typingTimer) return;
+            typingTimer = setInterval(() => {
+                if (!typeTargetEl) {
+                    clearInterval(typingTimer);
+                    typingTimer = null;
+                    return;
+                }
+
+                if (typeQueue.length === 0) {
+                    clearInterval(typingTimer);
+                    typingTimer = null;
+                    if (isStreamDone && onTypingComplete) {
+                        const cb = onTypingComplete;
+                        onTypingComplete = null;
+                        cb();
+                    }
+                    return;
+                }
+
+                let added = '';
+                let count = 0;
+
+                while (typeQueue.length > 0 && count < CHARS_PER_TICK) {
+                    added += typeQueue.shift();
+                    count++;
+
+                    // نیم‌فاصله، اعراب و کاراکترهای ترکیبی را با حرف قبلی یکجا نمایش بده تا فارسی نشکند
+                    while (typeQueue.length > 0) {
+                        const code = typeQueue[0].charCodeAt(0);
+                        const isDiacritic =
+                            (code >= 0x064B && code <= 0x065F) || // اعراب
+                            code === 0x200C || code === 0x200D || // ZWNJ / ZWJ
+                            (code >= 0x0670 && code <= 0x0673);
+                        if (!isDiacritic) break;
+                        added += typeQueue.shift();
+                    }
+                }
+
+                typeTargetEl.textContent += added;
+                scrollBottom();
+            }, TYPE_SPEED_MS);
+        }
+
+        function markStreamDone() {
+            isStreamDone = true;
+            if (typeQueue.length === 0 && !typingTimer && onTypingComplete) {
+                const cb = onTypingComplete;
+                onTypingComplete = null;
+                cb();
+            }
+        }
+
+        function abortTypewriter() {
+            if (typingTimer) {
+                clearInterval(typingTimer);
+                typingTimer = null;
+            }
+            typeQueue = [];
+            onTypingComplete = null;
+        }
+
+        // --- ارسال پیام و دریافت استریم ---
+        async function sendMessage(message) {
+            addMessage(message, 'user');
+            input.value = '';
+            sendBtn.disabled = true;
+
+            const botBubble = addStreamingBubble();
+            const textEl = botBubble.querySelector('.bubble-text');
+
+            resetTypewriter(textEl, () => {
+                finishStreamingBubble(botBubble, null, false);
+                sendBtn.disabled = false;
+                input.focus();
+            });
+
+            try {
+                const res = await fetch('/chat/stream', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+
+                if (!res.ok || !res.body) throw new Error('server error');
+
+                const reader = res.body.getReader();
+                const decoder = new TextDecoder('utf-8');
+                let buffer = '';
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+
+                    buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, '\n');
+
+                    const parts = buffer.split('\n\n');
+                    buffer = parts.pop() || '';
+
+                    for (const part of parts) {
+                        const line = part.trim();
+                        if (!line.startsWith('data:')) continue;
+                        const data = line.replace(/^data:\s*/, '');
+
+                        if (data === '[DONE]') {
+                            markStreamDone();
+                            return;
+                        }
+
+                        try {
+                            const parsed = JSON.parse(data);
+                            if (parsed.error) {
+                                abortTypewriter();
+                                finishStreamingBubble(botBubble, 'خطا: ' + parsed.error, true);
+                                sendBtn.disabled = false;
+                                input.focus();
+                                return;
+                            } else if (parsed.token) {
+                                enqueueText(parsed.token);
+                            }
+                        } catch (_) {}
+                    }
+                }
+
+                markStreamDone();
+            } catch (err) {
+                abortTypewriter();
+                finishStreamingBubble(botBubble, 'متاسفانه مشکلی پیش اومد. دوباره امتحان کن.', true);
+                sendBtn.disabled = false;
+                input.focus();
+            }
+        }
+
+        // --- بارگذاری تاریخچه ---
+        async function loadHistory() {
+            try {
+                const res = await fetch('/history');
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data.length === 0) return;
+
+                hideWelcome();
+                data.forEach(msg => {
+                    addMessage(msg.content, msg.role === 'user' ? 'user' : 'bot');
+                });
+            } catch (err) {
+                console.error('خطا در لود تاریخچه:', err);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadHistory);
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const message = input.value.trim();
+            if (!message) return;
+            sendMessage(message);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.suggestion')) {
+                const text = e.target.closest('.suggestion').textContent.trim().replace(/^[^\s]+\s/, '');
+                input.value = text;
+                input.focus();
+            }
+        });
+
+        clearBtn.addEventListener('click', async () => {
+            if (!confirm('مطمئنی می‌خوای کل چت پاک بشه؟')) return;
+            try {
+                await fetch('/clear', { method: 'DELETE' });
+                chatBox.innerHTML = '';
+                location.reload();
+            } catch (err) {
+                console.error('خطا در پاک کردن:', err);
+            }
+        });
+
+        input.focus();
+    </script>
+</body>
+</html>

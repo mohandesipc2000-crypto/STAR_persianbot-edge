@@ -1,0 +1,20 @@
+{
+  "name": "persianbot",
+  "main": "src/entry.py",
+  "compatibility_date": "2026-12-22",
+  "compatibility_flags": ["python_workers"],
+  "assets": {
+    "directory": "./static",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chatbot-db",
+      "database_id": "99cd26d4-c9c7-45f0-b1c3-4962fbd43e19"
+    }
+  ],
+  "vars": {
+    "AVALAI_MODEL": "gemini-3.1-flash-lite"
+  }
+}
