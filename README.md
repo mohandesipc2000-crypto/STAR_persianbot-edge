@@ -53,20 +53,5 @@ flowchart LR
 
 
 
-    sequenceDiagram
-    participant U as مرورگر کاربر
-    participant W as Python Worker
-    participant D as Cloudflare D1
-    participant A as AvalAI
-
-    U->>W: POST /chat/stream {message}
-    W->>D: INSERT user message
-    W->>D: SELECT last 10 messages
-    D-->>W: chat history
-    W->>A: chat.completions(model, messages)
-    A-->>W: full reply
-    W->>D: INSERT assistant reply
-    loop هر ۴ کاراکتر
-        W-->>U: data: {"token": "..."}
     end
     W-->>U: data: [DONE]
