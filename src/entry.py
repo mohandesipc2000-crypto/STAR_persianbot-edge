@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Amir (mohandesipc2000-crypto)
+# MIT License - If you reuse this code, please credit the author.
+
 import json
 from fastapi import FastAPI, Request
 from fastapi.responses import StreamingResponse
