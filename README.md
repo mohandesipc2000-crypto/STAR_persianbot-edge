@@ -59,6 +59,13 @@
 
 ---
 
+
+## 📄 لایسنس و اعتبار
+
+این پروژه تحت لایسنس **MIT** منتشر شده است.
+Copyright (c) 2026 **Amir** ([@mohandesipc2000-crypto](https://github.com/mohandesipc2000-crypto))
+
+اگر از این پروژه، معماری یا بخشی از کد آن در پروژه‌ی خود استفاده کردید، لطفاً به نویسنده اعتبار داده و لینک مخزن را ذکر کنید.
 ## 🏗️ معماری سیستم
 
 ```mermaid
@@ -68,3 +75,8 @@ flowchart LR
     CF --> Worker[⚙️ Python Worker<br/>FastAPI ASGI]
     Worker -->|Binding: DB| D1[(🗄️ Cloudflare D1<br/>chat_history)]
     Worker -->|HTTPS API| AvalAI[🧠 AvalAI Gateway<br/>gemini-3.1-flash-lite]
+
+
+
+
+
