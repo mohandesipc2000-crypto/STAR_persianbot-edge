@@ -46,7 +46,6 @@
 > 💡 **لینک دموی زنده:** [https://persianbot.persianbot.workers.dev](https://persianbot.persianbot.workers.dev)
 
 > [!TIP]
-> اگر عکس متحرک دمو (`static/demo.gif`) را هم قرار دهید، در این بخش نمایش داده می‌شود.
 
 ---
 
