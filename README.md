@@ -65,6 +65,7 @@
 این پروژه تحت لایسنس **MIT** منتشر شده است.
 Copyright (c) 2026 **Amir** ([@mohandesipc2000-crypto](https://github.com/mohandesipc2000-crypto))
 
+<<<<<<< HEAD
 اگر از این پروژه، معماری یا بخشی از کد آن در پروژه‌ی خود استفاده کردید، لطفاً به نویسنده اعتبار داده و لینک مخزن را ذکر کنید.
 ## 🏗️ معماری سیستم
 
@@ -78,7 +79,6 @@ flowchart LR
 
 
 markdown
-<div align="center">
 
 # 🤖 PersianBot Edge
 
@@ -91,17 +91,17 @@ markdown
 [![FastAPI](https://img.shields.io/badge/FastAPI-ASGI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-</div>
+
 
 ---
 
 ## 📸 Preview
 
-<p align="center">
-  <img src="static/screenshot.png" alt="PersianBot Edge UI" width="800">
-</p>
 
-> 💡 **Live Demo:** [https://persianbot.persianbot.workers.dev](https://persianbot.persianbot.workers.dev)
+ 
+
+
+💡 **Live Demo:** [https://persianbot.persianbot.workers.dev](https://persianbot.persianbot.workers.
 
 ---
 
@@ -351,11 +351,11 @@ Copyright (c) 2026 Amir (@mohandesipc2000-crypto)
 
 If you reuse this project, its architecture, or parts of the code, please credit the author and link back to this repository.
 
-<div align="center">
+
 Built with ❤️ and Python on Cloudflare Edge
 
-Report an issue
-
-</div> ```
 
 
+=======
+اگر از این پروژه، معماری یا بخشی از کد آن در پروژه‌ی خود استفاده کردید، لطفاً به نویسنده اعتبار داده و لینک مخزن را ذکر کنید
+>>>>>>> 7b464c050713cf15639ae9b2c806cd6dd9a8dec9
