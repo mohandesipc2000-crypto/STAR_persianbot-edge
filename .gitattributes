@@ -1,1 +1,9 @@
+# Exclude HTML UI from GitHub language statistics
 *.html linguist-detectable=false
+*.html linguist-vendored=true
+*.html linguist-generated=true
+static/* linguist-detectable=false
+
+# Ensure Python is detected as main language
+*.py linguist-detectable=true
+*.py linguist-language=Python
