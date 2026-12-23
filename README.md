@@ -113,25 +113,7 @@ Copyright (c) 2026 **Amir** ([@mohandesipc2000-crypto](https://github.com/mohand
 
 ---
 
-## 🏗️ Architecture
 
-```mermaid
-flowchart LR
-    User([👤 User / Browser]) -->|HTTPS| CF[☁️ Cloudflare Edge]
-    CF --> Assets[📄 Static Assets<br/>index.html]
-    CF --> Worker[⚙️ Python Worker<br/>FastAPI ASGI]
-    Worker -->|Binding: DB| D1[(🗄️ Cloudflare D1<br/>chat_history)]
-    Worker -->|HTTPS API| AvalAI[🧠 AvalAI Gateway<br/>gemini-3.1-flash-lite]
-🔁 Streaming Sequence (SSE)
-🔄 Classic vs. Edge Architecture
-Aspect	Classic Version (FastAPI + SQLite)	Edge Version (Cloudflare Workers + D1)
-Hosting	Local + Cloudflare Tunnel	Cloudflare Edge (global network)
-Requires local machine on	✅ Yes	❌ No (always online)
-Link stability	Temporary (trycloudflare.com)	Permanent (*.workers.dev)
-VPN required for LLM	✅ Yes (Groq)	❌ No (AvalAI)
-Database	Local SQLite	Cloudflare D1 (distributed)
-Streaming	SSE on local server	SSE on Edge runtime
-📂 Classic version repository: chatbot-fastapi
 
 🛠️ Tech Stack
 Layer	Tool / Service
@@ -363,7 +345,25 @@ If there are conflicts on README.md after git pull, open the file in VS Code, re
 
 This response is AI-generated, for reference only.
 
+## 🏗️ Architecture
 
+```mermaid
+flowchart LR
+    User([👤 User / Browser]) -->|HTTPS| CF[☁️ Cloudflare Edge]
+    CF --> Assets[📄 Static Assets<br/>index.html]
+    CF --> Worker[⚙️ Python Worker<br/>FastAPI ASGI]
+    Worker -->|Binding: DB| D1[(🗄️ Cloudflare D1<br/>chat_history)]
+    Worker -->|HTTPS API| AvalAI[🧠 AvalAI Gateway<br/>gemini-3.1-flash-lite]
+🔁 Streaming Sequence (SSE)
+🔄 Classic vs. Edge Architecture
+Aspect	Classic Version (FastAPI + SQLite)	Edge Version (Cloudflare Workers + D1)
+Hosting	Local + Cloudflare Tunnel	Cloudflare Edge (global network)
+Requires local machine on	✅ Yes	❌ No (always online)
+Link stability	Temporary (trycloudflare.com)	Permanent (*.workers.dev)
+VPN required for LLM	✅ Yes (Groq)	❌ No (AvalAI)
+Database	Local SQLite	Cloudflare D1 (distributed)
+Streaming	SSE on local server	SSE on Edge runtime
+📂 Classic version repository: chatbot-fastapi
 
 ```mermaid
 flowchart LR
