@@ -296,21 +296,6 @@ Note: if further optimization is needed, logic can be moved to a lightweight JS/
 □ Multi-model support with a UI model switcher
 □ Automated tests (pytest + wrangler)
 □ Lightweight RAG for answering from site data
-❓ FAQ
-1. Why does wrangler dev throw ModuleNotFoundError: fastapi?
-Because dependencies aren't bundled. Use uv run pywrangler dev instead.
-
-2. What is Compatibility date is in the future?
-Set compatibility_date in wrangler.jsonc to today's date or earlier.
-
-3. D1_ERROR: no such table locally?
-Create the table once with npx wrangler d1 execute chatbot-db --local --command "CREATE TABLE ...".
-
-4. invalid_api_key from AvalAI?
-Re-create the key in the AvalAI dashboard and update both .dev.vars (local) and wrangler secret (cloud).
-
-5. Why do replies arrive late or all at once?
-Make sure the anti-buffering headers are set in StreamingResponse and the UI uses the typewriter queue.
 
 👨‍💻 Developer
 Amir — Computer Engineering Student | AI Backend Engineer Path
@@ -325,35 +310,5 @@ Classic Version: chatbot-fastapi
 This project is released under the MIT License — free to use for educational and personal projects.
 Copyright (c) 2026 Amir (@mohandesipc2000-crypto)
 
-If you reuse this project, its architecture, or parts of the code, please credit the author and link back to this repository.
-
-<div align="center">
-Built with ❤️ and Python on Cloudflare Edge
-
-Report an issue
-
-</div> ```
-Commit and push:
-In Git Bash inside worker-version:
-
-bash
-git add README.md
-git commit -m "docs: switch README to English version"
-git pull --no-edit origin main
-git push -u origin main
-If there are conflicts on README.md after git pull, open the file in VS Code, remove the <<<<<<< / ======= / >>>>>>> markers, keep the English version, then run git add README.md && git commit --no-edit && git push -u origin main. 🚀
-
-This response is AI-generated, for reference only.
-
-
-```mermaid
-flowchart LR
-    User([👤 کاربر / مرورگر]) -->|HTTPS| CF[☁️ Cloudflare Edge]
-    CF --> Assets[📄 Static Assets<br/>index.html]
-    CF --> Worker[⚙️ Python Worker<br/>FastAPI ASGI]
-    Worker -->|Binding: DB| D1[(🗄️ Cloudflare D1<br/>chat_history)]
-    Worker -->|HTTPS API| AvalAI[🧠 AvalAI Gateway<br/>gemini-3.1-flash-lite]
-Streaming	SSE on local server	SSE on Edge runtime
-📂 Classic version repository: chatbot-fastapi
 
 
