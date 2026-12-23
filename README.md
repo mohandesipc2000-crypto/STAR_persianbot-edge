@@ -1,6 +1,6 @@
 
-```markdown
-<div align="center">
+
+
 
 # 🤖 PersianBot Edge
 
@@ -107,16 +107,16 @@ Content-Type: application/json
 
 ## 🗄️ اسکیمای دیتابیس D1
 
-```sql
+sql
 CREATE TABLE IF NOT EXISTS chat_history (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     role TEXT NOT NULL,          -- 'user' | 'assistant'
     content TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-```
 
----
+
+
 
 ## ⚙️ Bindings و متغیرهای محیطی
 
@@ -127,7 +127,7 @@ CREATE TABLE IF NOT EXISTS chat_history (
 | `AVALAI_MODEL` | Environment Variable | `env.AVALAI_MODEL` | نام مدل زبانی (`gemini-3.1-flash-lite`) |
 | `AVALAI_API_KEY` | Secret (Local: `.dev.vars`) | `env.AVALAI_API_KEY` | کلید احراز هویت AvalAI |
 
----
+
 
 ## 🚀 اجرا و توسعه‌ی محلی (Local Development)
 
@@ -139,41 +139,40 @@ CREATE TABLE IF NOT EXISTS chat_history (
 
 ### ۲. کلون و نصب وابستگی‌ها
 
-```bash
+bash
 git clone https://github.com/mohandesipc2000-crypto/STAR_persianbot-edge.git
 cd STAR_persianbot-edge
 
 uv sync
 npm install
-```
+
 
 ### ۳. ساخت دیتابیس D1 و جدول
 
-```bash
+bash
 npx wrangler d1 create chatbot-db
-```
+
 
 سپس `database_id` دریافتی را در فایل `wrangler.jsonc` جایگزین کنید. برای ساخت جدول در نسخه‌ی ابری و لوکال:
 
-```bash
+bash
 npx wrangler d1 execute chatbot-db --remote --command "CREATE TABLE IF NOT EXISTS chat_history (id INTEGER PRIMARY KEY AUTOINCREMENT, role TEXT NOT NULL, content TEXT NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)"
 
 npx wrangler d1 execute chatbot-db --local --command "CREATE TABLE IF NOT EXISTS chat_history (id INTEGER PRIMARY KEY AUTOINCREMENT, role TEXT NOT NULL, content TEXT NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)"
-```
+
 
 ### ۴. تنظیم کلید API (Secret)
 
 برای **نسخه‌ی ابری**:
 
-```bash
 npx wrangler secret put AVALAI_API_KEY
 ```
 
 برای **تست لوکال**، فایل `.dev.vars` در ریشه‌ی پروژه بسازید:
 
-```env
+env
 AVALAI_API_KEY=your_avalai_api_key_here
-```
+
 
 > ⚠️ **هشدار امنیتی:** هرگز فایل `.dev.vars` یا `.env` را در Git قرار ندهید؛ این فایل‌ها در `.gitignore` قرار دارند.
 
@@ -197,7 +196,7 @@ uv run pywrangler deploy
 
 ## 📁 ساختار پروژه
 
-```text
+text
 STAR_persianbot-edge/
 ├── src/
 │   └── entry.py            # هسته‌ی FastAPI روی Workers (D1 + AvalAI + SSE)
