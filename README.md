@@ -365,11 +365,4 @@ Database	Local SQLite	Cloudflare D1 (distributed)
 Streaming	SSE on local server	SSE on Edge runtime
 📂 Classic version repository: chatbot-fastapi
 
-```mermaid
-flowchart LR
-    User([👤 کاربر / مرورگر]) -->|HTTPS| CF[☁️ Cloudflare Edge]
-    CF --> Assets[📄 Static Assets<br/>index.html]
-    CF --> Worker[⚙️ Python Worker<br/>FastAPI ASGI]
-    Worker -->|Binding: DB| D1[(🗄️ Cloudflare D1<br/>chat_history)]
-    Worker -->|HTTPS API| AvalAI[🧠 AvalAI Gateway<br/>gemini-3.1-flash-lite]
 
