@@ -65,19 +65,8 @@
 این پروژه تحت لایسنس **MIT** منتشر شده است.
 Copyright (c) 2026 **Amir** ([@mohandesipc2000-crypto](https://github.com/mohandesipc2000-crypto))
 
-<<<<<<< HEAD
-اگر از این پروژه، معماری یا بخشی از کد آن در پروژه‌ی خود استفاده کردید، لطفاً به نویسنده اعتبار داده و لینک مخزن را ذکر کنید.
-## 🏗️ معماری سیستم
 
-```mermaid
-flowchart LR
-    User([👤 کاربر / مرورگر]) -->|HTTPS| CF[☁️ Cloudflare Edge]
-    CF --> Assets[📄 Static Assets<br/>index.html]
-    CF --> Worker[⚙️ Python Worker<br/>FastAPI ASGI]
-    Worker -->|Binding: DB| D1[(🗄️ Cloudflare D1<br/>chat_history)]
-    Worker -->|HTTPS API| AvalAI[🧠 AvalAI Gateway<br/>gemini-3.1-flash-lite]
-
-
+اگر از این پروژه، معماری یا بخشی از کد آن در پروژه‌ی خود استفاده کردید، لطفاً به نویسنده اعتبار داده و لینک مخزن را ذکر کنید
 markdown
 
 # 🤖 PersianBot Edge
@@ -119,25 +108,7 @@ markdown
 
 ---
 
-## 🏗️ Architecture
 
-```mermaid
-flowchart LR
-    User([👤 User / Browser]) -->|HTTPS| CF[☁️ Cloudflare Edge]
-    CF --> Assets[📄 Static Assets<br/>index.html]
-    CF --> Worker[⚙️ Python Worker<br/>FastAPI ASGI]
-    Worker -->|Binding: DB| D1[(🗄️ Cloudflare D1<br/>chat_history)]
-    Worker -->|HTTPS API| AvalAI[🧠 AvalAI Gateway<br/>gemini-3.1-flash-lite]
-🔁 Streaming Sequence (SSE)
-🔄 Classic vs. Edge Architecture
-Aspect	Classic Version (FastAPI + SQLite)	Edge Version (Cloudflare Workers + D1)
-Hosting	Local + Cloudflare Tunnel	Cloudflare Edge (global network)
-Requires local machine on	✅ Yes	❌ No (always online)
-Link stability	Temporary (trycloudflare.com)	Permanent (*.workers.dev)
-VPN required for LLM	✅ Yes (Groq)	❌ No (AvalAI)
-Database	Local SQLite	Cloudflare D1 (distributed)
-Streaming	SSE on local server	SSE on Edge runtime
-📂 Classic version repository: chatbot-fastapi
 
 🛠️ Tech Stack
 Layer	Tool / Service
@@ -356,6 +327,19 @@ Built with ❤️ and Python on Cloudflare Edge
 
 
 
-=======
+
 اگر از این پروژه، معماری یا بخشی از کد آن در پروژه‌ی خود استفاده کردید، لطفاً به نویسنده اعتبار داده و لینک مخزن را ذکر کنید
->>>>>>> 7b464c050713cf15639ae9b2c806cd6dd9a8dec9
+
+.
+## 🏗️ معماری سیستم
+
+```mermaid
+flowchart LR
+    User([👤 کاربر / مرورگر]) -->|HTTPS| CF[☁️ Cloudflare Edge]
+    CF --> Assets[📄 Static Assets<br/>index.html]
+    CF --> Worker[⚙️ Python Worker<br/>FastAPI ASGI]
+    Worker -->|Binding: DB| D1[(🗄️ Cloudflare D1<br/>chat_history)]
+    Worker -->|HTTPS API| AvalAI[🧠 AvalAI Gateway<br/>gemini-3.1-flash-lite]
+
+
+
