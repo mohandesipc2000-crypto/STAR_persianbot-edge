@@ -72,12 +72,11 @@
 | **Frontend** | HTML5, TailwindCSS, Vanilla JS (SSE + Typewriter Queue) |
 | **Package Manager** | `uv` (Python) + `pywrangler` + `npm` |
 
----
+
 
 ## 📡 API Endpoints
 
-| متد | مسیر | توضیح |
-| :--- | :--- | :--- |
+| متد | مسیر | توضیح 
 | `GET` | `/` | سرو رابط کاربری از طریق `ASSETS` |
 | `POST` | `/chat` | ارسال پیام و دریافت پاسخ کامل (JSON) |
 | `POST` | `/chat/stream` | ارسال پیام و دریافت پاسخ به‌صورت SSE |
@@ -86,24 +85,24 @@
 
 ### نمونه درخواست به `/chat`
 
-```json
+json
 POST /chat
 Content-Type: application/json
 
 {
   "message": "سلام، اسم من امیره."
 }
-```
+
 
 ### نمونه پاسخ
 
-```json
+json
 {
   "reply": "سلام امیر جان! خوشحالم که آشنا شدیم. چطور می‌تونم کمکت کنم؟ 😊"
 }
-```
 
----
+
+
 
 ## 🗄️ اسکیمای دیتابیس D1
 
@@ -166,7 +165,7 @@ npx wrangler d1 execute chatbot-db --local --command "CREATE TABLE IF NOT EXISTS
 برای **نسخه‌ی ابری**:
 
 npx wrangler secret put AVALAI_API_KEY
-```
+
 
 برای **تست لوکال**، فایل `.dev.vars` در ریشه‌ی پروژه بسازید:
 
@@ -178,9 +177,9 @@ AVALAI_API_KEY=your_avalai_api_key_here
 
 ### ۵. اجرای محلی
 
-```bash
+
 uv run pywrangler dev
-```
+
 
 سپس آدرس `http://127.0.0.1:8787` را در مرورگر باز کنید.
 
@@ -188,11 +187,11 @@ uv run pywrangler dev
 
 ### ۶. دیپلوی نهایی روی Cloudflare
 
-```bash
-uv run pywrangler deploy
-```
 
----
+uv run pywrangler deploy
+
+
+
 
 ## 📁 ساختار پروژه
 
@@ -209,9 +208,9 @@ STAR_persianbot-edge/
 ├── package.json            # وابستگی‌های Node / Wrangler
 ├── .gitignore
 └── README.md
-```
 
----
+
+
 
 ## 📊 مشخصات فنی و معیارهای استقرار
 
@@ -222,7 +221,7 @@ STAR_persianbot-edge/
 - **دسترس‌پذیری:** ۲۴/۷ روی شبکه‌ی Edge کلادفلر
 - **پیکربندی Secret:** ذخیره‌شده با `wrangler secret` (خارج از مخزن)
 
----
+
 
 ## 🔐 امنیت و مدیریت کلیدها
 
@@ -232,29 +231,26 @@ STAR_persianbot-edge/
 - **پاکسازی تاریخچه‌ی Git:** در صورت لو رفتن کلید، با `git filter-repo` تاریخچه بازنویسی شده است.
 - **کنترل رفتار مدل:** قوانین صریح در `SYSTEM_PROMPT`.
 
----
+
 
 ## 🩺 دیباگ و مانیتورینگ
 
 مشاهده لاگ زنده‌ی Worker در محیط ابری:
 
-```bash
 npx wrangler tail
-```
+
 
 اجرای کوئری مستقیم روی D1 ابری:
 
-```bash
+
 npx wrangler d1 execute chatbot-db --remote --command "SELECT COUNT(*) FROM chat_history;"
-```
+
 
 بررسی Secretهای ثبت‌شده:
 
-```bash
 npx wrangler secret list
-```
 
----
+
 
 ## 🎯 چالش‌های مهندسی و درس‌آموخته‌ها
 
@@ -278,7 +274,7 @@ npx wrangler secret list
   - چالش: بسته‌ی حدود ۴ مگابایت فشرده و آپلود کند.
   - نکته: در صورت نیاز به بهینه‌سازی بیشتر، منطق می‌تواند به یک Worker سبک JS/TS منتقل شود.
 
----
+
 
 ## 🗺️ نقشه‌ی راه توسعه (Roadmap)
 
@@ -292,7 +288,7 @@ npx wrangler secret list
 - [ ] نوشتن تست‌های خودکار (pytest + wrangler)
 - [ ] افزودن RAG سبک برای پاسخ بر اساس داده‌های سایت
 
----
+
 
 ## ❓ پرسش‌های متداول (FAQ)
 
@@ -311,7 +307,7 @@ npx wrangler secret list
 **۵. چرا جواب‌ها با تأخیر می‌آیند یا یک‌جا نمایش داده می‌شوند؟**  
 مطمئن شوید هدرهای ضدبافر در `StreamingResponse` تنظیم شده و UI از صف تایپ‌رایتر استفاده می‌کند.
 
----
+
 
 ## 👨‍💻 توسعه‌دهنده
 
@@ -321,22 +317,21 @@ npx wrangler secret list
 - Live Demo: [persianbot.persianbot.workers.dev](https://persianbot.persianbot.workers.dev)
 - Classic Version: [chatbot-fastapi](https://github.com/mohandesipc2000-crypto/chatbot-fastapi)
 
----
+
 
 ## 📄 لایسنس
 
 این پروژه تحت لایسنس **MIT** منتشر شده است؛ استفاده در پروژه‌های آموزشی و شخصی آزاد است.
 
----
 
-<div align="center">
+
 
 **ساخته شده با ❤️ و Python روی Cloudflare Edge**
 
 [گزارش مشکل](https://github.com/mohandesipc2000-crypto/STAR_persianbot-edge/issues)
 
-</div>
-```
+
+
 
 # 🤖 PersianBot Edge
 
@@ -351,7 +346,7 @@ npx wrangler secret list
 
 
 
----
+
 
 ## 📸 Preview
 
